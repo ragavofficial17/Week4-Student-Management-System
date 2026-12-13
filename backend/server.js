@@ -1,0 +1,22 @@
+
+const express = require("express");
+const cors = require("cors");
+const db = require("./config/db");
+const studentRoutes = require("./routes/studentRoutes");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send("Week 4 Student Management API is Running!");
+});
+
+app.use("/api/students", studentRoutes);
+
+const PORT = 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
