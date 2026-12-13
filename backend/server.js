@@ -15,6 +15,18 @@ app.get("/", (req, res) => {
 
 app.use("/api/students", studentRoutes);
 
+// Fix student ID AUTO_INCREMENT
+db.query(
+    "ALTER TABLE students MODIFY id INT NOT NULL AUTO_INCREMENT",
+    (err) => {
+        if (err) {
+            console.error("ID AUTO_INCREMENT update failed:", err);
+        } else {
+            console.log("Student ID AUTO_INCREMENT enabled!");
+        }
+    }
+);
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
