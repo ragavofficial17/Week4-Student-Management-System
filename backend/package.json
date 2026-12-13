@@ -1,11 +1,12 @@
+
 {
-  "name": "week3_student_management_api",
+  "name": "week4_student_management_system",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Full Stack Student Management System",
+  "main": "server.js",
   "scripts": {
-    "start": "node server.js/server.js",
-    "dev": "nodemon server.js/server.js"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "keywords": [],
   "author": "",
