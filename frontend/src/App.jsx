@@ -2,7 +2,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-const API = "http://localhost:5000/api/students";
+const API =
+  "https://week4-student-management-system-production.up.railway.app/api/students";
 
 function App() {
   const [students, setStudents] = useState([]);
@@ -23,6 +24,7 @@ function App() {
   const fetchStudents = async () => {
     try {
       setError("");
+
       const response = await fetch(API);
 
       if (!response.ok) {
@@ -46,7 +48,9 @@ function App() {
     e.preventDefault();
 
     try {
-      const url = editId ? `${API}/${editId}` : `${API}/register`;
+      const url = editId
+        ? `${API}/${editId}`
+        : `${API}/register`;
 
       const response = await fetch(url, {
         method: editId ? "PUT" : "POST",
@@ -195,7 +199,9 @@ function App() {
         <input
           placeholder="Student Name"
           value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
+          onChange={(e) =>
+            setForm({ ...form, name: e.target.value })
+          }
           required
         />
 
@@ -203,7 +209,9 @@ function App() {
           type="email"
           placeholder="Email Address"
           value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          onChange={(e) =>
+            setForm({ ...form, email: e.target.value })
+          }
           required
         />
 
@@ -211,13 +219,17 @@ function App() {
           type="number"
           placeholder="Age"
           value={form.age}
-          onChange={(e) => setForm({ ...form, age: e.target.value })}
+          onChange={(e) =>
+            setForm({ ...form, age: e.target.value })
+          }
           required
         />
 
         <select
           value={form.course}
-          onChange={(e) => setForm({ ...form, course: e.target.value })}
+          onChange={(e) =>
+            setForm({ ...form, course: e.target.value })
+          }
           required
         >
           <option value="">Select Course</option>
@@ -282,11 +294,21 @@ function App() {
       <main className="main">
         <header>
           <div>
-            <h1>{activePage === "Dashboard" ? "Student Management" : activePage}</h1>
+            <h1>
+              {activePage === "Dashboard"
+                ? "Student Management"
+                : activePage}
+            </h1>
+
             <p>
-              {activePage === "Dashboard" && "Manage your students in one place."}
-              {activePage === "Students" && "View and manage all student records."}
-              {activePage === "Settings" && "Manage your system information."}
+              {activePage === "Dashboard" &&
+                "Manage your students in one place."}
+
+              {activePage === "Students" &&
+                "View and manage all student records."}
+
+              {activePage === "Settings" &&
+                "Manage your system information."}
             </p>
           </div>
 
